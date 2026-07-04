@@ -1,0 +1,1030 @@
+/* ===========================================
+   OUR LITTLE UNIVERSE
+   Abhishek ❤️ Deveshi
+===========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+html{
+    overflow-x:hidden;
+}
+
+body{
+    background:#07070d;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    line-height:1.8;
+}
+
+/* Scroll Bar */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#c59d5f;
+    border-radius:50px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111;
+}
+
+/* Loader */
+
+#loader{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:#050505;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:99999;
+
+}
+
+#loader h2{
+
+font-family:'Cinzel',serif;
+
+font-size:42px;
+
+letter-spacing:3px;
+
+color:#d6b46d;
+
+margin-bottom:15px;
+
+animation:fade 2s infinite;
+
+}
+
+#loader p{
+
+opacity:.7;
+
+font-size:15px;
+
+}
+
+/* Background Stars */
+
+#stars{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background-image:
+
+radial-gradient(#ffffff 1px,transparent 1px);
+
+background-size:45px 45px;
+
+opacity:.08;
+
+animation:moveStars 120s linear infinite;
+
+z-index:-2;
+
+}
+
+/* Navbar */
+
+nav{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+padding:18px 8%;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:rgba(0,0,0,.18);
+
+backdrop-filter:blur(20px);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:22px;
+
+font-weight:600;
+
+font-family:'Cinzel',serif;
+
+color:#f7d28b;
+
+}
+
+.menu{
+
+display:flex;
+
+gap:35px;
+
+}
+
+.menu a{
+
+text-decoration:none;
+
+color:white;
+
+transition:.3s;
+
+font-size:15px;
+
+}
+
+.menu a:hover{
+
+color:#d6b46d;
+
+}
+
+/* Hero */
+
+#hero{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:20px;
+
+position:relative;
+
+background:
+
+linear-gradient(to bottom,
+
+rgba(0,0,0,.4),
+
+rgba(0,0,0,.75)),
+
+url("images/1000408983.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+}
+
+.overlay{
+
+position:absolute;
+
+inset:0;
+
+background:rgba(0,0,0,.25);
+
+backdrop-filter:blur(3px);
+
+}
+
+.heroContent{
+
+position:relative;
+
+z-index:5;
+
+max-width:750px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+padding:45px;
+
+border-radius:25px;
+
+border:1px solid rgba(255,255,255,.1);
+
+box-shadow:
+
+0 0 60px rgba(0,0,0,.4);
+
+}
+
+.heroContent h3{
+
+letter-spacing:5px;
+
+text-transform:uppercase;
+
+font-size:14px;
+
+color:#f3d6a0;
+
+margin-bottom:15px;
+
+}
+
+.heroContent h1{
+
+font-size:70px;
+
+font-family:'Cinzel',serif;
+
+margin-bottom:25px;
+
+}
+
+.heroContent p{
+
+font-size:18px;
+
+opacity:.92;
+
+margin-bottom:35px;
+
+}
+
+.heroContent button{
+
+padding:18px 45px;
+
+border:none;
+
+border-radius:50px;
+
+background:#d6b46d;
+
+color:#111;
+
+font-size:17px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.heroContent button:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 15px 40px rgba(214,180,109,.45);
+
+}
+
+/* Section */
+
+section{
+
+padding:110px 10%;
+
+}
+
+.title{
+
+text-align:center;
+
+margin-bottom:70px;
+
+}
+
+.title h2{
+
+font-size:52px;
+
+font-family:'Cinzel',serif;
+
+margin-bottom:15px;
+
+}
+
+.title p{
+
+opacity:.7;
+
+font-size:18px;
+
+}
+
+/* ===================================
+MEMORY SECTION
+=================================== */
+
+.memory{
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+gap:70px;
+
+margin:100px 0;
+
+}
+
+.memory.reverse{
+
+flex-direction:row-reverse;
+
+}
+
+.memory img{
+
+width:48%;
+
+border-radius:25px;
+
+transition:.6s;
+
+box-shadow:
+
+0 25px 60px rgba(0,0,0,.45);
+
+}
+
+.memory img:hover{
+
+transform:scale(1.04) rotate(-1deg);
+
+box-shadow:
+
+0 35px 70px rgba(214,180,109,.35);
+
+}
+
+.memory div{
+
+width:50%;
+
+}
+
+.memory h3{
+
+font-size:40px;
+
+font-family:'Cinzel',serif;
+
+margin-bottom:20px;
+
+color:#e9c887;
+
+}
+
+.memory p{
+
+font-size:18px;
+
+line-height:2;
+
+opacity:.92;
+
+}
+
+
+/* ==========================
+GALLERY
+========================== */
+
+#gallery{
+
+text-align:center;
+
+background:#0d0d15;
+
+}
+
+#gallery h2{
+
+font-size:55px;
+
+font-family:'Cinzel',serif;
+
+margin-bottom:60px;
+
+line-height:1.4;
+
+}
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:
+
+repeat(3,1fr);
+
+gap:25px;
+
+}
+
+.gallery img{
+
+width:100%;
+
+height:340px;
+
+object-fit:cover;
+
+border-radius:22px;
+
+cursor:pointer;
+
+transition:.45s;
+
+box-shadow:
+
+0 20px 40px rgba(0,0,0,.35);
+
+}
+
+.gallery img:hover{
+
+transform:
+
+translateY(-12px)
+
+scale(1.03);
+
+box-shadow:
+
+0 25px 60px rgba(214,180,109,.35);
+
+}
+
+
+/* ==========================
+LETTER
+========================== */
+
+#letter{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#151515,
+
+#0b0b0b);
+
+}
+
+.paper{
+
+max-width:900px;
+
+background:white;
+
+color:#222;
+
+padding:70px;
+
+border-radius:18px;
+
+box-shadow:
+
+0 35px 80px rgba(0,0,0,.4);
+
+}
+
+.paper h2{
+
+font-family:'Cinzel',serif;
+
+font-size:44px;
+
+margin-bottom:35px;
+
+}
+
+.paper p{
+
+font-size:22px;
+
+line-height:2.2;
+
+white-space:pre-line;
+
+}
+
+.paper h3{
+
+margin-top:50px;
+
+font-size:30px;
+
+color:#b8860b;
+
+}
+
+
+/* ==========================
+FINAL SECTION
+========================== */
+
+#final{
+
+text-align:center;
+
+padding:150px 30px;
+
+background:
+
+linear-gradient(
+
+180deg,
+
+#08080d,
+
+#000);
+
+}
+
+#final h2{
+
+font-size:60px;
+
+font-family:'Cinzel',serif;
+
+margin-bottom:35px;
+
+}
+
+#final p{
+
+font-size:23px;
+
+line-height:2.1;
+
+max-width:850px;
+
+margin:auto;
+
+opacity:.92;
+
+}
+
+#final button{
+
+margin-top:55px;
+
+padding:
+
+20px 55px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:18px;
+
+font-weight:bold;
+
+background:
+
+linear-gradient(
+
+45deg,
+
+#d6b46d,
+
+#ffd87d);
+
+color:#111;
+
+cursor:pointer;
+
+transition:.45s;
+
+}
+
+#final button:hover{
+
+transform:
+
+translateY(-6px);
+
+box-shadow:
+
+0 18px 45px
+
+rgba(214,180,109,.45);
+
+}
+
+
+/* ==========================
+FOOTER
+========================== */
+
+footer{
+
+padding:45px;
+
+text-align:center;
+
+background:#000;
+
+color:#888;
+
+font-size:15px;
+
+letter-spacing:1px;
+
+}
+
+/* =====================================
+ANIMATIONS
+===================================== */
+
+@keyframes fade {
+
+0%{
+opacity:.3;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+opacity:.3;
+}
+
+}
+
+@keyframes moveStars{
+
+0%{
+transform:translateY(0px);
+}
+
+100%{
+transform:translateY(-1200px);
+}
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-12px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+.heroContent{
+
+animation:float 6s ease-in-out infinite;
+
+}
+
+/* ============================
+FADE IN EFFECT
+============================ */
+
+.memory,
+.paper,
+.gallery img,
+#final{
+
+opacity:0;
+
+transform:translateY(80px);
+
+transition:1.2s;
+
+}
+
+.memory.show,
+.paper.show,
+.gallery img.show,
+#final.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+/* ============================
+BUTTON EFFECT
+============================ */
+
+button{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+button::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:100%;
+
+height:100%;
+
+background:
+
+rgba(255,255,255,.25);
+
+transform:skewX(-20deg);
+
+transition:.8s;
+
+}
+
+button:hover::before{
+
+left:120%;
+
+}
+
+/* ============================
+IMAGE EFFECT
+============================ */
+
+.gallery img{
+
+filter:brightness(.88);
+
+}
+
+.gallery img:hover{
+
+filter:brightness(1);
+
+}
+
+/* ============================
+RESPONSIVE
+============================ */
+
+@media(max-width:1000px){
+
+.memory{
+
+flex-direction:column;
+
+}
+
+.memory.reverse{
+
+flex-direction:column;
+
+}
+
+.memory img{
+
+width:100%;
+
+}
+
+.memory div{
+
+width:100%;
+
+text-align:center;
+
+}
+
+.gallery{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+.heroContent h1{
+
+font-size:52px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+nav{
+
+padding:15px 20px;
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.logo{
+
+font-size:18px;
+
+}
+
+.menu{
+
+gap:18px;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.menu a{
+
+font-size:13px;
+
+}
+
+.heroContent{
+
+padding:30px 22px;
+
+}
+
+.heroContent h1{
+
+font-size:42px;
+
+}
+
+.heroContent h3{
+
+font-size:12px;
+
+letter-spacing:3px;
+
+}
+
+.heroContent p{
+
+font-size:16px;
+
+}
+
+.heroContent button{
+
+width:100%;
+
+padding:16px;
+
+}
+
+.title h2{
+
+font-size:38px;
+
+}
+
+.memory h3{
+
+font-size:30px;
+
+}
+
+.memory p{
+
+font-size:16px;
+
+}
+
+.gallery{
+
+grid-template-columns:1fr;
+
+}
+
+.gallery img{
+
+height:auto;
+
+}
+
+.paper{
+
+padding:35px 22px;
+
+}
+
+.paper h2{
+
+font-size:34px;
+
+}
+
+.paper p{
+
+font-size:17px;
+
+line-height:2;
+
+}
+
+#gallery h2{
+
+font-size:38px;
+
+}
+
+#final h2{
+
+font-size:40px;
+
+}
+
+#final p{
+
+font-size:18px;
+
+}
+
+#final button{
+
+width:100%;
+
+}
+
+section{
+
+padding:80px 20px;
+
+}
+
+}
+
+/* ============================
+SELECTION COLOR
+============================ */
+
+::selection{
+
+background:#d6b46d;
+
+color:#111;
+
+}

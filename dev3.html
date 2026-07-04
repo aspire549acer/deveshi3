@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Abhishek ❤️ Deveshi · 3D Love Story</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <!-- AOS, Swiper -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0b0a0c;
+      color: #ede7e0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1a1418; }
+    ::-webkit-scrollbar-thumb { background: #b68b6b; border-radius: 8px; }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(20, 15, 18, 0.45);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 105, 0.15);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.8);
+    }
+
+    .gold-text { color: #d4af37; }
+
+    /* ---------- LOADING SCREEN ---------- */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #0b0a0c;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1.2s ease;
+    }
+    #loader.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #loader .stars-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 40%, #1e1418 0%, #0b0a0c 70%);
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2.4s infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+    .loader-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 600;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, #f3e5c0, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px rgba(212, 175, 105, 0.2);
+      z-index: 2;
+      animation: fadePulse 2s infinite;
+    }
+    .loader-sub {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: #b8a48a;
+      margin-top: 10px;
+      z-index: 2;
+      font-weight: 300;
+    }
+    @keyframes fadePulse {
+      0% { opacity: 0.7; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0.7; transform: scale(0.98); }
+    }
+
+    /* ---------- MAIN APP ---------- */
+    .app { max-width: 100%; overflow: hidden; }
+    section { padding: 4rem 1.5rem; position: relative; }
+    .container { max-width: 800px; margin: 0 auto; }
+
+    /* ---------- HERO with 3D PARALLAX ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(ellipse at 40% 30%, #1f1418 0%, #080608 80%);
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+      perspective: 1000px;
+    }
+    .hero-moon {
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f7f0d6, #c8b28b);
+      top: 8%;
+      right: 3%;
+      opacity: 0.2;
+      filter: blur(70px);
+      box-shadow: 0 0 150px #d4af37;
+      z-index: 0;
+      transform: translateZ(-50px) rotateX(5deg);
+      transition: transform 0.3s;
+    }
+    /* floating hearts in hero */
+    .floating-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .heart-particle {
+      position: absolute;
+      font-size: 1.8rem;
+      animation: floatHeart 6s infinite ease-in-out;
+      opacity: 0.3;
+      filter: drop-shadow(0 0 6px rgba(212,175,105,0.2));
+    }
+    @keyframes floatHeart {
+      0% { transform: translateY(0px) scale(0.8) rotate(0deg); opacity: 0.1; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-120px) scale(1.2) rotate(20deg); opacity: 0; }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #f3e5c0;
+      text-shadow: 0 0 60px rgba(212, 175, 105, 0.15);
+      z-index: 1;
+      transform: translateZ(30px);
+    }
+    .hero h1 span { color: #d4af37; }
+    .hero .sub-text {
+      font-size: 1.1rem;
+      max-width: 440px;
+      margin: 1.8rem auto 2.5rem;
+      color: #cbbcb0;
+      line-height: 1.8;
+      font-weight: 300;
+      z-index: 1;
+    }
+    .hero .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #b88a3a);
+      border: none;
+      padding: 0.9rem 2.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #0b0a0c;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      box-shadow: 0 12px 30px rgba(212, 175, 105, 0.25);
+      transition: all 0.3s;
+      z-index: 1;
+      cursor: pointer;
+      transform: translateZ(20px);
+    }
+    .hero .btn-primary:hover {
+      transform: scale(1.05) translateZ(30px);
+      box-shadow: 0 20px 50px rgba(212, 175, 105, 0.4);
+    }
+
+    /* ---------- TIMELINE 3D CARDS ---------- */
+    .timeline { background: #0f0c0e; }
+    .memory-card {
+      background: rgba(22, 16, 19, 0.7);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(212, 175, 105, 0.1);
+      border-radius: 32px;
+      padding: 2rem 1.8rem;
+      margin-bottom: 2rem;
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      transform: perspective(800px) rotateX(2deg) translateZ(0);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .memory-card:hover {
+      transform: perspective(800px) rotateX(0deg) translateZ(20px);
+      border-color: rgba(212, 175, 105, 0.3);
+      box-shadow: 0 20px 50px rgba(212, 175, 105, 0.08);
+    }
+    .memory-card .poem {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #f0e6d8;
+      font-style: italic;
+      border-left: 3px solid #d4af37;
+      padding-left: 1.2rem;
+      margin-top: 0.7rem;
+    }
+    .memory-card .meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #b8a48a;
+      letter-spacing: 0.5px;
+    }
+    .memory-card .meta i { color: #d4af37; width: 20px; }
+
+    /* ---------- GALLERY 3D SWIPER ---------- */
+    .gallery-section { background: #0b0a0c; }
+    .swiper {
+      width: 100%;
+      padding: 1rem 0 2rem;
+    }
+    .swiper-slide {
+      display: flex;
+      justify-content: center;
+      transform: perspective(800px) rotateY(2deg) translateZ(0);
+      transition: transform 0.3s;
+    }
+    .swiper-slide-active {
+      transform: perspective(800px) rotateY(0deg) translateZ(30px);
+    }
+    .swiper-slide img {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      border: 1px solid rgba(212, 175, 105, 0.15);
+      transition: 0.3s;
+      transform: translateZ(0);
+    }
+    .swiper-slide img:hover {
+      transform: scale(1.02) translateZ(20px);
+      border-color: rgba(212, 175, 105, 0.3);
+    }
+
+    /* ---------- LETTER 3D UNFOLD ---------- */
+    .letter-section { background: #110d0f; }
+    .letter-paper {
+      background: #f7efe6;
+      color: #1e1418;
+      padding: 2.5rem 2rem;
+      border-radius: 28px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      font-family: 'Playfair Display', serif;
+      line-height: 1.9;
+      transform: perspective(1200px) rotateX(8deg) scale(0.9) translateZ(-30px);
+      transition: all 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+      opacity: 0.7;
+    }
+    .letter-paper.reveal {
+      transform: perspective(1200px) rotateX(0deg) scale(1) translateZ(0);
+      opacity: 1;
+    }
+    .letter-paper p { margin-bottom: 1rem; }
+    .letter-paper .sign {
+      text-align: right;
+      font-weight: 600;
+      color: #b88a3a;
+    }
+
+    /* ---------- DINNER 3D GLASS ---------- */
+    .dinner {
+      background: radial-gradient(ellipse at 50% 30%, #1a1114, #080608);
+      text-align: center;
+    }
+    .dinner .glass-card {
+      background: rgba(20, 15, 18, 0.5);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 105, 0.2);
+      border-radius: 60px;
+      padding: 3rem 1.8rem;
+      max-width: 500px;
+      margin: 0 auto;
+      transform: perspective(800px) rotateX(2deg);
+      transition: transform 0.4s;
+    }
+    .dinner .glass-card:hover {
+      transform: perspective(800px) rotateX(0deg) translateZ(20px);
+    }
+    .dinner .glass-card i {
+      font-size: 2.4rem;
+      color: #d4af37;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ---------- ENDING 3D ---------- */
+    .ending {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at 30% 50%, #151012, #040203);
+    }
+    .ending .heart-stars {
+      font-size: 4.5rem;
+      color: #d4af37;
+      animation: floatHeart3D 3s infinite alternate;
+      filter: drop-shadow(0 0 30px rgba(212,175,105,0.2));
+    }
+    @keyframes floatHeart3D {
+      0% { transform: translateY(0) scale(1) rotate(-5deg); opacity: 0.7; }
+      100% { transform: translateY(-25px) scale(1.15) rotate(5deg); opacity: 1; }
+    }
+
+    /* ---------- FLOATING NAV 3D ---------- */
+    .float-nav {
+      position: fixed;
+      bottom: 2rem;
+      right: 1.5rem;
+      z-index: 999;
+      background: rgba(12, 8, 10, 0.7);
+      backdrop-filter: blur(10px);
+      border-radius: 60px;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid rgba(212, 175, 105, 0.2);
+      display: flex;
+      gap: 1.2rem;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      transform: perspective(500px) translateZ(10px);
+      transition: transform 0.3s;
+    }
+    .float-nav:hover {
+      transform: perspective(500px) translateZ(30px);
+    }
+    .float-nav a {
+      color: #cbbcb0;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+    .float-nav a:hover { color: #d4af37; transform: scale(1.1); }
+
+    /* ---------- UTILITY ---------- */
+    .text-gold { color: #d4af37; }
+    .serif { font-family: 'Playfair Display', serif; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #f3e5c0;
+    }
+    .section-sub {
+      text-align: center;
+      color: #b8a48a;
+      margin-bottom: 2.5rem;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px solid #d4af37;
+      color: #d4af37;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .btn-ghost:hover {
+      background: #d4af37;
+      color: #0b0a0c;
+      transform: scale(1.05);
+    }
+    .mt-4 { margin-top: 2rem; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2.5rem; }
+      .loader-title { font-size: 2.2rem; }
+      .memory-card .poem { font-size: 1rem; }
+      .letter-paper { padding: 1.8rem; }
+      .float-nav { bottom: 1rem; right: 0.8rem; padding: 0.4rem 0.8rem; gap: 0.8rem; }
+      .float-nav a { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== LOADER ===== -->
+  <div id="loader">
+    <div class="stars-bg" id="starfield"></div>
+    <div class="loader-title">Our Little Universe</div>
+    <div class="loader-sub">Made with ❤️ by Abhishek</div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div class="app" id="app" style="display:none;">
+
+    <!-- ===== HERO with 3D & FLOATING HEARTS ===== -->
+    <section class="hero" id="home">
+      <div class="hero-moon"></div>
+      <!-- Floating hearts -->
+      <div class="floating-hearts" id="heartContainer"></div>
+
+      <h1>Abhishek <span>❤️</span> Deveshi</h1>
+      <div class="sub-text">
+        Some stories are written in books.<br>
+        Some are written in messages.<br>
+        Ours... was written in movie tickets,<br>
+        late night conversations, flowers,<br>
+        chai, rain, and memories.
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">Begin Our Story</button>
+    </section>
+
+    <!-- ===== TIMELINE ===== -->
+    <section id="timeline" class="timeline" data-aos="fade-up">
+      <div class="container">
+        <h2 class="section-title">Memories</h2>
+        <div class="memory-card" data-aos="fade-up">
+          <div class="meta"><i class="fas fa-film"></i> Movie Date</div>
+          <div class="poem">“I don't remember the movie.<br>I remember looking at you more than the screen.”</div>
+        </div>
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="50">
+          <div class="meta"><i class="fas fa-clock"></i> Late Night Calls</div>
+          <div class="poem">We always said “Bas 5 minute aur.”<br>Morning always reached us before goodbye did.</div>
+        </div>
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="meta"><i class="fas fa-briefcase"></i> Office</div>
+          <div class="poem">Dropping you to office was never about the destination.<br>It was about stealing five more minutes with you.</div>
+        </div>
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="150">
+          <div class="meta"><i class="fas fa-cloud-rain"></i> Rain</div>
+          <div class="poem">The rain was cold. The bhutta was hot.<br>Your smile was warmer.</div>
+        </div>
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="meta"><i class="fas fa-mug-hot"></i> Chai</div>
+          <div class="poem">It wasn't tea. It was another excuse to delay goodbye.<br>One cup. Two cups. Three cups. Four cups.<br>And still we had stories left.</div>
+        </div>
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="250">
+          <div class="meta"><i class="fas fa-seedling"></i> Flowers</div>
+          <div class="poem">I never gave you flowers because flowers were beautiful.<br>I gave them because they reminded me of you.</div>
+        </div>
+        <div class="memory-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="meta"><i class="fas fa-hand-holding-heart"></i> Holding Hands</div>
+          <div class="poem">People think love is grand gestures. Maybe.<br>Sometimes love is simply finding a hand you never want to let go.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY (Swiper) ===== -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <h2 class="section-title">Gallery</h2>
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="1000408983.jpg" alt="Memory 1"></div>
+            <div class="swiper-slide"><img src="1000409410.jpg" alt="Memory 2"></div>
+            <div class="swiper-slide"><img src="1000409687.jpg" alt="Memory 3"></div>
+            <div class="swiper-slide"><img src="1000409951.jpg" alt="Memory 4"></div>
+            <div class="swiper-slide"><img src="1000413244.jpg" alt="Memory 5"></div>
+            <div class="swiper-slide"><img src="1000413788.jpg" alt="Memory 6"></div>
+            <div class="swiper-slide"><img src="1000417040.jpg" alt="Memory 7"></div>
+            <div class="swiper-slide"><img src="10004121909.jpg" alt="Memory 8"></div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OUR STORY ===== -->
+    <section style="background:#0f0c0e;" data-aos="fade-up">
+      <div class="container">
+        <h2 class="section-title">Our Story</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:600px;margin:0 auto;">
+          <div class="glass" style="padding:1.2rem;border-radius:24px;text-align:center;transform:perspective(500px) translateZ(5px);transition:0.3s;">🎬 Movie</div>
+          <div class="glass" style="padding:1.2rem;border-radius:24px;text-align:center;transform:perspective(500px) translateZ(5px);transition:0.3s;">🌙 Late Night</div>
+          <div class="glass" style="padding:1.2rem;border-radius:24px;text-align:center;transform:perspective(500px) translateZ(5px);transition:0.3s;">🏢 Office</div>
+          <div class="glass" style="padding:1.2rem;border-radius:24px;text-align:center;transform:perspective(500px) translateZ(5px);transition:0.3s;">☔ Rain</div>
+          <div class="glass" style="padding:1.2rem;border-radius:24px;text-align:center;transform:perspective(500px) translateZ(5px);transition:0.3s;">🌹 Flowers</div>
+          <div class="glass" style="padding:1.2rem;border-radius:24px;text-align:center;transform:perspective(500px) translateZ(5px);transition:0.3s;">🚗 Road Trips</div>
+          <div class="glass" style="padding:1.2rem;border-radius:24px;text-align:center;transform:perspective(500px) translateZ(5px);transition:0.3s;">🍵 Tea</div>
+          <div class="glass" style="padding:1.2rem;border-radius:24px;text-align:center;transform:perspective(500px) translateZ(5px);transition:0.3s;">😊 Smiles</div>
+        </div>
+        <p class="section-sub" style="margin-top:2rem;">Each chapter we wrote together, one memory at a time.</p>
+      </div>
+    </section>
+
+    <!-- ===== LETTER ===== -->
+    <section class="letter-section" id="letter">
+      <div class="container">
+        <h2 class="section-title">A Letter</h2>
+        <div class="letter-paper" id="letterPaper">
+          <p><em>Dear Deveshi,</em></p>
+          <p>I don't know where tomorrow takes us. But I know this. Whenever life gives me beautiful memories, somehow, you're always standing right in the middle of them.</p>
+          <p>Thank you for every movie, every flower, every chai, every laugh, every late-night conversation, every drive, every rainy evening, every memory.</p>
+          <p>If this website made you smile, then every line was worth writing.</p>
+          <div class="sign">— Abhishek ❤️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DINNER ===== -->
+    <section class="dinner" id="dinner">
+      <div class="glass-card">
+        <i class="fas fa-candle"></i>
+        <h3 style="font-family:'Playfair Display';font-size:1.8rem;color:#f3e5c0;">If someday...<br>you'd like one more movie,<br>one more chai, one more drive,<br>I'd love to make another memory with you.</h3>
+        <button class="btn-primary" style="margin-top:1.5rem;background:#b88a3a;box-shadow:0 8px 30px rgba(184,138,58,0.3);">Let's Create Another Memory ❤️</button>
+      </div>
+    </section>
+
+    <!-- ===== ENDING ===== -->
+    <section class="ending">
+      <div class="heart-stars">✨❤️✨</div>
+      <p style="font-family:'Playfair Display';font-size:1.5rem;max-width:500px;margin:1.5rem auto;color:#f0e6d8;">The best photographs don't remind me where we were. They remind me who I was with.</p>
+      <p style="color:#b8a48a;">Thank you for becoming one of my favourite chapters.</p>
+      <p style="color:#d4af37;margin-top:1rem;">— Abhishek</p>
+    </section>
+
+    <!-- ===== FLOATING NAV ===== -->
+    <div class="float-nav">
+      <a href="#home"><i class="fas fa-home"></i></a>
+      <a href="#timeline"><i class="fas fa-clock"></i></a>
+      <a href="#gallery"><i class="fas fa-images"></i></a>
+      <a href="#letter"><i class="fas fa-envelope"></i></a>
+      <a href="#dinner"><i class="fas fa-glass-cheers"></i></a>
+    </div>
+
+    <footer style="background:#080608;padding:2rem;text-align:center;color:#5a4d44;font-size:0.8rem;border-top:1px solid #1e1418;">
+      Made with ❤️ by Abhishek · forever
+    </footer>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://kit.fontawesome.com/yourcode.js" crossorigin="anonymous"></script>
+  <script>
+    (function() {
+      // ---------- LOADING STARS ----------
+      const starfield = document.getElementById('starfield');
+      for (let i=0; i<80; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random()*3 + 1;
+        star.style.width = size+'px';
+        star.style.height = size+'px';
+        star.style.left = Math.random()*100+'%';
+        star.style.top = Math.random()*100+'%';
+        star.style.animationDelay = (Math.random()*3)+'s';
+        star.style.animationDuration = (1.5+Math.random()*2)+'s';
+        starfield.appendChild(star);
+      }
+
+      // ---------- FLOATING HEARTS (hero) ----------
+      const heartContainer = document.getElementById('heartContainer');
+      const heartSymbols = ['❤️', '♥', '💕', '💖', '✨'];
+      for (let i=0; i<25; i++) {
+        const el = document.createElement('div');
+        el.className = 'heart-particle';
+        el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.top = Math.random() * 100 + '%';
+        el.style.animationDelay = (Math.random() * 6) + 's';
+        el.style.animationDuration = (5 + Math.random() * 5) + 's';
+        el.style.fontSize = (1.2 + Math.random() * 2) + 'rem';
+        heartContainer.appendChild(el);
+      }
+
+      // ---------- LOADER HIDE ----------
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hide');
+        document.getElementById('app').style.display = 'block';
+        AOS.init({ duration: 800, easing: 'ease-out', once: false, mirror: true });
+        setTimeout(() => {
+          document.getElementById('letterPaper').classList.add('reveal');
+        }, 500);
+      }, 2000);
+
+      // ---------- SWIPER ----------
+      const swiper = new Swiper('.mySwiper', {
+        slidesPerView: 1.2,
+        centeredSlides: true,
+        spaceBetween: 20,
+        pagination: { el: '.swiper-pagination', clickable: true },
+        breakpoints: { 640: { slidesPerView: 2.2 } }
+      });
+    })();
+  </script>
+  <!-- Font Awesome (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</body>
+</html>
